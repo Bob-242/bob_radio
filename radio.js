@@ -1,4 +1,3 @@
-
     const player = document.getElementById('miReproductor');
     const srcHls = document.getElementById('srcHls');
     const estado = document.getElementById('estado');
@@ -10,6 +9,22 @@
       estado.innerText = 'Error al reproducir. Si abriste este HTML como archivo local (file://), algunos streams bloquean por CORS/Referer. Prueba a abrirlo desde HTTP/HTTPS.';
     });
 
+async function reproducir(url, nombre) {
+  try {
+    estado.innerText = 'Cargando: ' + nombre + ' …';
+    player.pause();
+    player.removeAttribute('src'); // Limpia cualquier stream anterior en Safari
+    player.src = url;              // Asigna directo al <audio>, sin type fijo
+    player.load();                 // Prepara el nuevo stream en Apple
+    await player.play();           // Arranca con el toque del usuario
+    estado.innerText = 'Escuchando: ' + nombre;
+  } catch (err) {
+    console.log('Error al reproducir:', err);
+    estado.innerText = 'Toca ▶️ en el reproductor para iniciar.';
+  }
+}
+
+/*
     async function reproducir(url, nombre) {
       try {
         estado.innerText = 'Cargando: ' + nombre + ' …';
@@ -24,7 +39,7 @@
         estado.innerText = 'Toca ▶️ en el reproductor. Si sigue sin sonar, abre esta página desde HTTP/HTTPS (no file://).';
       }
     }
-
+*/
     // Botón Detener: corta el audio y libera el manifest
     document.getElementById('btnStop').addEventListener('click', () => {
       try {
