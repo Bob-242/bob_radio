@@ -33,7 +33,7 @@ body {
   color: var(--texto);
   box-sizing: border-box;
   padding: 16px;
-  background-image: url("fondo2.jpeg");
+  background-image: url("fondo.jpeg");
   background-repeat: repeat; /* Repite el patrón en toda la pantalla */
   background-size: 400px; /* Ajusta este número para hacer los dibujos más grandes o pequeños */
   background-attachment: fixed; /* Opcional: deja el fondo quieto al hacer scroll */
@@ -69,7 +69,7 @@ h1 { margin: 10px 0 0 0; font-size: 24px; }
 .contenedor-botones button {
   display: block;
   width: 100%;
-  padding: 5px 20px;
+  padding: 7px 20px;
   font-size: 18px;
   font-color: rojo;
   cursor: pointer;
@@ -108,22 +108,15 @@ h1 { margin: 10px 0 0 0; font-size: 24px; }
   font-size: 16px;
 }
 
-/* El video actuará como barra de audio
+
 #miReproductor {
-  display: block;
-  width: 100%;
-  height: 20px;
-  background: #000;
-  object-fit: cover;
-}
-*/
-#miReproductor {
+  display: none;
   width: 100%;
   height: 55px;
   margin: 15px 0;
   color-scheme: dark; /* Pone los controles nativos en oscuro (Chrome, Edge, Safari) */
   border-radius: 999px; /* Lo convierte en una cápsula redondeada */
-  background-color: #0f172a; /* Fondo oscuro detrás de los controles */
+  background-color: #000000; /* #0f172a Fondo oscuro detrás de los controles */
   border: 1px solid #334155; /* Borde sutil a juego con tu paleta */
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); /* Sombra suave para darle relieve */
 }
@@ -153,3 +146,118 @@ h1 { margin: 10px 0 0 0; font-size: 24px; }
     grid-template-columns: 1fr;
   }
 }
+
+
+
+  /* Reproductor tuneado */
+  .radio-player {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #000000;/*linear-gradient(145deg, #161616, #0f0f0f);*/
+    border: 1px solid #2a2a2a;
+    padding: 15px 25px;
+    border-radius: 50px;
+    width: 100%;
+    max-width: 800px;
+    box-sizing: border-box;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+  }
+  .btn-play {
+    background: #e60000;
+    color: white;
+    border: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, background 0.2s;
+    flex-shrink: 0;
+  }
+  
+  .btn-play:hover {
+    transform: scale(1.08);
+    background: #ff1a1a;
+  }
+
+  .info-emisora {
+    flex-grow: 1;
+    margin: 0 15px;
+    overflow: hidden;
+  }
+
+  .titulo-emisora {
+    font-weight: bold;
+    font-size: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .estado-vivo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: #ff4d4d;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 3px;
+  }
+
+  .punto-rojo {
+    width: 8px;
+    height: 8px;
+    background-color: #ff1a1a;
+    border-radius: 50%;
+    animation: parpadeo 1.5s infinite;
+  }
+
+  /* Ecualizador animado */
+  .ecualizador {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 18px;
+    margin-right: 15px;
+  }
+
+  .barra {
+    width: 3px;
+    height: 4px;
+    background: #e60000;
+    border-radius: 2px;
+    transition: height 0.2s;
+  }
+
+  .reproduciendo .barra {
+    animation: bailar 0.6s infinite ease-in-out alternate;
+  }
+  .reproduciendo .barra:nth-child(2) { animation-delay: 0.2s; }
+  .reproduciendo .barra:nth-child(3) { animation-delay: 0.4s; }
+  .reproduciendo .barra:nth-child(4) { animation-delay: 0.1s; }
+
+  /* Control de volumen */
+  .volumen-control {
+    width: 100px;
+    accent-color: #e60000;
+    cursor: pointer;
+  }
+
+  @keyframes parpadeo {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  @keyframes bailar {
+    0% { height: 4px; }
+    100% { height: 18px; }
+  }
+#btnStop {
+  display: none;
+}
+

@@ -9,15 +9,8 @@
 <link rel="icon" type="image/png" href="radio.png"/>
 </head>
 
-<!--<button onclick="reproducir('https://rnelivestream.rtve.es/rner3/main/master.m3u8', 'RNE 3')">RNE 3</button>-->
-<!--<button onclick="reproducir('https://rtvelivestream.rtve.es/rtvesec/rne/rne_r2_main.m3u8', 'RNE Clásica')">RNE Clásica</button>-->
-<!--<button onclick="reproducir('https://listenssl.ibizaglobalradio.com:8024/ibizaglobalradio.mp3', 'Ibiza Global')">Ibiza</button>-->
-<!-- MP3 directos (funcionan en <video> también, aunque originalmente son audio) -->
-        
-  
+ 
 <body>
-
-  <h1>Reproductor de Radio</h1>
 
   <div class="contenedor-botones">
     
@@ -25,16 +18,17 @@
     <button onclick="reproducir('https://rtvelivestream.rtve.es/rtvesec/rne/rne_r3_main.m3u8', 'RNE 3')">RNE 3</button>
     
     <button onclick="reproducir('https://rtvelivestream.rtve.es/rtvesec/rne/rne_r5_madrid_main_dvr.m3u8', 'RNE 5')">RNE 5</button>
-    <button onclick="reproducir('https://rockfm-cope.flumotion.com/v1/master/2155c069958489f2bec6bd6c09c194584c5ddf59/copeRockfmSSAI/playlist.m3u8', 'RockFM')">RockFM</button>
-                              
+    <button onclick="reproducir('https://27943.live.streamtheworld.com/CADENASER.mp3', 'Cadena SER')">SER</button>
+        
     <button onclick="reproducir('https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/audio_syndication_low_sbr_v1/aks/bbc_1xtra.m3u8', 'BBC 1Xtra')">BBC 1Xtra</button>
+    <button onclick="reproducir('https://vaughanradioweb.streaming-pro.com:8058/vaughanradio.mp3', 'Vaughan')">Vaughan</button>
+    
+    <button onclick="reproducir('https://rockfm-cope.flumotion.com/v1/master/2155c069958489f2bec6bd6c09c194584c5ddf59/copeRockfmSSAI/playlist.m3u8', 'RockFM')">RockFM</button>
     <button onclick="reproducir('https://19993.live.streamtheworld.com/LOS40_URBAN.mp3', '40 Urban')">40 Urban</button>
     
-    <button onclick="reproducir('https://s4.radio.co/seeae9c220/listen', 'Cafe del Mar House')">Cafe del Mar</button>
-    <button onclick="reproducir('https://vaughanradioweb.streaming-pro.com:8058/vaughanradio.mp3', 'Vaughan')">Vaughan</button>  
-    
+    <button onclick="reproducir('https://s4.radio.co/seeae9c220/listen', 'Cafe del Mar')">Cafe del Mar</button>
     <button onclick="reproducir('https://radio4.cdm-radio.com:18012/stream-mp3-Deep', 'Costa Del Mar')">Costa Del Mar</button>
-    <button onclick="reproducir('https://27943.live.streamtheworld.com/CADENASER.mp3', 'Cadena SER')">SER</button>
+
     <button onclick="reproducir('http://stream.srg-ssr.ch/m/rsc_de/aacp_96', 'Clasica Swiss')">Clasica</button>
     <button onclick="reproducir('https://playerservices.streamtheworld.com/api/livestream-redirect/OWR_INTERNATIONAL_ADP.m3u8', 'One World')">TomorrowLand</button>
 
@@ -44,23 +38,36 @@
         <a href="https://www.rtve.es/play/videos/directo/canales-lineales/24h/" target="_blank"><button type="button">24h</button></a>
   </div>
 
-  <div class="controles">
-    <p id="estado">Selecciona una emisora</p>
 
-    <!-- Reproductor compatible con HLS en iOS (Safari) -->
-    <video id="miReproductor" controls playsinline>
+<div class="radio-player" id="playerBox">
+	
+    <video id="miReproductor" >
       <source id="srcHls" src="" type="application/vnd.apple.mpegurl">  
-      <!-- si quisieras fallback para MP3:
-      <source id="srcMp3" src="" type="audio/mpeg">
-      -->
     </video>
+    
+    <button class="btn-play" id="btnPlay" onclick="togglePlay()">▶</button>
+    
+    <div class="info-emisora">
+      <div class="titulo-emisora" id="nombreEmisora">Selecciona una radio</div>
+      <div class="estado-vivo">
+        <span class="punto-rojo"></span> En directo
+      </div>
+    </div>
 
+    <div class="ecualizador" id="ecualizador">
+      <div class="barra"></div>
+      <div class="barra"></div>
+      <div class="barra"></div>
+      <div class="barra"></div>
+      <div class="barra"></div>
+      <div class="barra"></div>
+    </div>
+    <!-- <input type="range" class="volumen-control" min="0" max="1" step="0.05" value="1" oninput="cambiarVolumen(this.value)">-->
+  </div>
     <div class="acciones">
       <button id="btnStop" type="button">Detener</button>
       <button id="btnExit" type="button">Cerrar / Salir</button>
     </div>
-  </div>
-
   <script src="radio.js"></script>
 </body>
 </html>
