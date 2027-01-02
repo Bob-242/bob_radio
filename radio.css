@@ -1,18 +1,5 @@
 
 :root {
-/*
-  --rojo: #e1121b;
-  --rojo-oscuro: #b30e15;
-  --texto: #ff2b2b;
-  --fondo: #000;
-  
-  --bg: #0f172a;       
-  --panel: #111827;    
-  --accent: #38bdf8;   
-  --accent-2: #22d3ee; 
-  --text: #38bdf8;        
-  --muted: #9ca3af;    
-*/
   --rojo: #0f172a;
   --rojo2:#334155;
   --rojo-oscuro: #09225a;
@@ -38,8 +25,6 @@ body {
   background-size: 400px; /* Ajusta este número para hacer los dibujos más grandes o pequeños */
   background-attachment: fixed; /* Opcional: deja el fondo quieto al hacer scroll */
 }
-
-h1 { margin: 10px 0 0 0; font-size: 24px; }
 
 /* 3 columnas fijas */
 .contenedor-botones {
@@ -78,8 +63,15 @@ h1 { margin: 10px 0 0 0; font-size: 24px; }
   border: none;
   border-radius: 8px;
   transition: 0.25s ease;
+  box-shadow: 0 10px 10px rgba(0, 0, 0, 0.6);
 }
-
+h1 {
+ height: 20px;
+}
+/* Opcional: que la sombra crezca un poco al pasar el ratón */
+.contenedor-botones button:hover {
+  box-shadow: 0 15px 10px rgba(255, 221, 0, 0.3);
+}
 /* Vista estrecha: 2 columnas */
 @media (max-width: 900px) {
   .contenedor-botones {
@@ -103,22 +95,9 @@ h1 { margin: 10px 0 0 0; font-size: 24px; }
   color: var(--texto);
 }
 
-#estado {
-  margin: 0 0 10px 0;
-  font-size: 16px;
-}
-
 
 #miReproductor {
   display: none;
-  width: 100%;
-  height: 55px;
-  margin: 15px 0;
-  color-scheme: dark; /* Pone los controles nativos en oscuro (Chrome, Edge, Safari) */
-  border-radius: 999px; /* Lo convierte en una cápsula redondeada */
-  background-color: #000000; /* #0f172a Fondo oscuro detrás de los controles */
-  border: 1px solid #334155; /* Borde sutil a juego con tu paleta */
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); /* Sombra suave para darle relieve */
 }
 /* Botones secundarios */
 .acciones {
@@ -136,9 +115,9 @@ h1 { margin: 10px 0 0 0; font-size: 24px; }
   border: 1px solid #444;
   border-radius: 8px;
   transition: 0.2s ease;
+  box-shadow: 0 10px 10px rgba(0, 0, 0, 0.8);
 }
 .acciones button:hover { background: #333; }
-
 
 /* Móvil: 1 columna */
 @media (max-width: 300px) {
@@ -146,9 +125,6 @@ h1 { margin: 10px 0 0 0; font-size: 24px; }
     grid-template-columns: 1fr;
   }
 }
-
-
-
   /* Reproductor tuneado */
   .radio-player {
     display: flex;
@@ -161,7 +137,7 @@ h1 { margin: 10px 0 0 0; font-size: 24px; }
     width: 100%;
     max-width: 800px;
     box-sizing: border-box;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.8);
   }
   .btn-play {
     background: #e60000;
@@ -241,12 +217,6 @@ h1 { margin: 10px 0 0 0; font-size: 24px; }
   .reproduciendo .barra:nth-child(3) { animation-delay: 0.4s; }
   .reproduciendo .barra:nth-child(4) { animation-delay: 0.1s; }
 
-  /* Control de volumen */
-  .volumen-control {
-    width: 100px;
-    accent-color: #e60000;
-    cursor: pointer;
-  }
 
   @keyframes parpadeo {
     0%, 100% { opacity: 1; }
